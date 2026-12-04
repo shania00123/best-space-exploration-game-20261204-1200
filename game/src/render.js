@@ -237,6 +237,22 @@ export function createRenderer(canvas) {
       panel(mx - 118, my - 20, 236, 40);
       text(`ROUTE ${cost.fuel} FUEL · ${cost.sols} SOLS`, mx, my, 17, PALETTE.route, 'center');
     }
+    const hearth = siteById('hearth');
+    if (selected.id !== 'hearth' && Math.hypot(hearth.x - ship.x, hearth.y - ship.y) < 1600) {
+      const home = routeCost(state, hearth);
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath();
+      ctx.moveTo(ship.x - cam.x, ship.y - cam.y);
+      ctx.lineTo(hearth.x - cam.x, hearth.y - cam.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const hx = clamp((ship.x + hearth.x) / 2 - cam.x, 130, VIEW.width - 130);
+      const hy = clamp((ship.y + hearth.y) / 2 - cam.y, 110, VIEW.height - 150);
+      panel(hx - 104, hy - 17, 208, 34);
+      text(`HOME ${home.fuel} FUEL · ${home.sols} SOLS`, hx, hy, 15, PALETTE.accent, 'center');
+    }
     if (state.scanPulse > 0) {
       ctx.strokeStyle = 'rgba(139, 233, 253, 0.8)';
       ctx.lineWidth = 4;
